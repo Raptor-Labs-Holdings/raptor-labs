@@ -1,36 +1,28 @@
+import { delay } from "@/delay";
+
 import type { PointerEvent } from "react";
 
 const SERVICES = [
   {
-    body: "Repetitive work rebuilt so AI handles most of it, with your team reviewing what matters.",
-    examples: "Document extraction, proposal drafting, research briefs, reporting",
-    icon: "workflows",
-    title: "AI workflows",
-  },
-  {
-    body: "Task-specific agents and internal copilots, grounded in your knowledge and connected to your tools.",
+    body: "AI that handles research, documents and routine decisions, with a person signing off where it counts.",
+    examples: "Document intake · research briefs · client follow-ups · reporting",
     icon: "agents",
-    title: "AI agents and assistants",
+    title: "Agents and automations",
   },
   {
-    body: "Internal platforms, dashboards and apps for when a workflow is not enough.",
+    body: "Web apps and internal tools with AI at the core, from prototype to production.",
     icon: "software",
-    title: "Custom software",
+    title: "AI products",
   },
   {
-    body: "Your CRM, ERP, spreadsheets and databases connected, so information moves without copy and paste.",
+    body: "Your CRM, data and workflows on one source of truth, with older systems modernized along the way.",
     icon: "integration",
-    title: "Data and systems integration",
+    title: "Connected systems",
   },
   {
-    body: "Cloud architecture, evaluation, security and governance for AI that runs in production.",
-    icon: "infrastructure",
-    title: "Engineering and infrastructure",
-  },
-  {
-    body: "A senior engineer on your team by the week or month, plus training so your people keep building.",
+    body: "Fractional CTO, CPO and go-to-market leadership for the stage you are in.",
     icon: "embedded",
-    title: "Embedded engineering",
+    title: "Senior leadership on demand",
   },
 ];
 
@@ -44,20 +36,25 @@ function trackPointer(event: PointerEvent<HTMLLIElement>) {
 
 export function Services() {
   return (
-    <section aria-labelledby="services-title" className="rl-services" id="services">
+    <section aria-labelledby="services-title" className="rl-services" id="build">
       <div className="rl-wrap">
-        <h2 className="rl-h2" id="services-title">
-          What we <span className="rl-accent">do</span>
-        </h2>
-        <p className="rl-lede">
-          Enablement is built into every engagement. Your team learns the system while we build it.
-        </p>
+        <header className="rl-head" data-reveal="">
+          <h2 className="rl-h2" id="services-title">
+            What we <span className="rl-accent">build</span>
+          </h2>
+          <p className="rl-lede">
+            Strategy, engineering and the support to keep it running. Your team learns the system
+            while we build it.
+          </p>
+        </header>
         <ul className="rl-bento">
           {SERVICES.map((service, index) => (
             <li
               className={`rl-bento__cell rl-bento__cell--${index + 1}`}
+              data-reveal=""
               key={service.title}
               onPointerMove={trackPointer}
+              style={delay(index * 70)}
             >
               <span aria-hidden="true" className="rl-bento__num">
                 {String(index + 1).padStart(2, "0")}
@@ -79,6 +76,11 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <p className="rl-compliance" data-reveal="">
+          <span aria-hidden="true" className="rl-compliance__mark" />
+          Built with access control, audit trails and compliance in mind, for regulated industries
+          from day one.
+        </p>
       </div>
     </section>
   );

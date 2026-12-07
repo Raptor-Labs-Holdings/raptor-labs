@@ -1,49 +1,66 @@
 const INDUSTRIES = [
   {
     items: [
-      "Drafts built from your precedent library",
-      "Document intake keyed into existing systems",
-      "Client reporting on a schedule",
-      "Team know-how captured and searchable",
+      "Product strategy and roadmap",
+      "Prototypes that become fundraising demos",
+      "Senior technical leadership without a full-time hire",
+      "Production builds with a senior engineer",
     ],
-    name: "Professional services",
-    scope: "Legal, accounting, consulting, insurance",
+    name: "Founder-led companies",
+    scope: "Seed to growth stage, with or without a CTO",
   },
   {
     items: [
-      "Embedded engineers across the portfolio",
-      "AI rollout and agent governance",
-      "Sales and customer success tooling",
+      "AI search visibility that brings in new clients",
+      "Client reporting on a schedule",
+      "Document intake connected to your CRM",
+      "Automations built with compliance in mind",
+    ],
+    name: "Wealth management and advisory",
+    scope: "RIAs, wealth managers, fiduciaries",
+  },
+  {
+    items: [
+      "AI rollouts across the portfolio",
+      "Engineers embedded in portfolio companies",
       "Playbooks reused company to company",
+      "Results reported to the operating partner every month",
     ],
     name: "Private equity",
     scope: "Funds and their portfolio companies",
   },
   {
     items: [
-      "Internal tooling for operations teams",
-      "Systems integration across the stack",
-      "Approvals, notifications and handoffs automated",
-      "AI features shipped inside your product",
+      "HIPAA-aware builds and data handling",
+      "Clinical and research workflows automated",
+      "AI products from prototype to production",
+      "Technical architecture and data strategy",
     ],
-    name: "Technology and operations",
-    scope: "Software, logistics, manufacturing",
+    name: "Health tech and life sciences",
+    scope: "Digital health, med-tech, R&D",
   },
 ];
 
+const ALSO = ["Logistics", "Federal and state government", "Telecom", "Fintech", "Defense", "AI safety"];
+
 export function Industries() {
   return (
-    <section aria-labelledby="industries-title" className="rl-industries" id="industries">
+    <section aria-labelledby="industries-title" className="rl-industries" id="serve">
       <div className="rl-wrap">
-        <h2 className="rl-h2" id="industries-title">
-          Where we help
+        <h2 className="rl-h2" data-reveal="" id="industries-title">
+          Who we serve
         </h2>
         <div className="rl-index">
-          {INDUSTRIES.map((industry) => (
-            <article className="rl-index__row" key={industry.name}>
+          {INDUSTRIES.map((industry, index) => (
+            <article className="rl-index__row" data-reveal="" key={industry.name}>
               <header className="rl-index__head">
-                <h3 className="rl-h3">{industry.name}</h3>
-                <p className="rl-index__scope">{industry.scope}</p>
+                <span aria-hidden="true" className="rl-index__num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="rl-h3">{industry.name}</h3>
+                  <p className="rl-index__scope">{industry.scope}</p>
+                </div>
               </header>
               <ul className="rl-index__list">
                 {industry.items.map((item) => (
@@ -52,6 +69,14 @@ export function Industries() {
               </ul>
             </article>
           ))}
+        </div>
+        <div className="rl-also" data-reveal="">
+          <p>Our partners have also worked across</p>
+          <ul>
+            {ALSO.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
