@@ -1,0 +1,33 @@
+{
+  "origin": "https://raptorlabs.co",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Raptor Labs | AI Deployment for Founder-Led Companies and SMBs",
+      "description": "Raptor Labs finds where AI pays off in your business, builds it into your systems, and keeps it running. Start with a free AI diagnostic.",
+      "changefreq": "monthly",
+      "priority": 1.0
+    },
+    {
+      "path": "/why-ai-stalls",
+      "title": "Why Most AI Projects Stall | Raptor Labs",
+      "description": "Starting with AI is easy. Getting value from it is hard. Three reasons most AI projects stall, and how Raptor Labs fixes all three.",
+      "changefreq": "monthly",
+      "priority": 0.8
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy | Raptor Labs",
+      "description": "How Raptor Labs collects, uses and protects information submitted through raptorlabs.co.",
+      "changefreq": "yearly",
+      "priority": 0.3
+    },
+    {
+      "path": "/terms",
+      "title": "Terms of Service | Raptor Labs",
+      "description": "The terms that govern your use of raptorlabs.co.",
+      "changefreq": "yearly",
+      "priority": 0.3
+    }
+  ]
+}
